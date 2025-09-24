@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Token2049 2025 — Event Consolidator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #111827; --muted: #94a3b8; --text: #e5e7eb;
+      --accent: #22d3ee; --accent-2: #818cf8; --danger: #f87171;
+      --card: #0b1220; --chip: #1f2937; --border: #1f2937;
+      --shadow: 0 10px 24px rgba(0,0,0,.35); --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(34,211,238,.12), transparent 60%),
+        radial-gradient(900px 600px at 120% 10%, rgba(129,140,248,.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell;
+      padding: 28px 16px 60px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 12px; padding: 4px 8px; border-radius: 999px; color: var(--bg);
+      background: linear-gradient(90deg,var(--accent),var(--accent-2)); font-weight: 700; }
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 900px){ .grid { grid-template-columns: 420px 1fr; } }
+    .panel { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    form { padding: 18px; display: grid; gap: 12px; }
+    label { display: grid; gap: 8px; }
+    .lbl { font-size: 12px; color: var(--muted); }
+    input[type="text"], input[type="url"], input[type="email"], input[type="password"] {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      background: #0a0f1a; color: var(--text); border-radius: 10px; outline: none;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+    button, .btn { border: none; cursor: pointer; padding: 10px 14px; border-radius: 10px; color: var(--bg); font-weight: 700; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #0b0f19; }
+    .toolbar { padding: 14px 16px; display: grid; gap: 10px; }
+    @media (min-width: 600px){ .toolbar { grid-template-columns: 1fr 220px 120px; align-items: center; } }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { font-size: 12px; color: var(--muted); background: var(--chip); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); }
+    .toolbar input[type="search"], .toolbar input[type="date"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0a0f1a; color: var(--text); }
+    .count { text-align: right; color: var(--muted); font-size: 12px; }
+    .list { padding: 8px 10px 16px; display: grid; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; }
+    .title { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .title h3 { margin: 0; font-size: 18px; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .links a { text-decoration: none; background: #0f172a; border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+    .card-actions { display: flex; gap: 8px; }
+    .empty { text-align: center; color: var(--muted); padding: 24px; border: 1px dashed var(--border); border-radius: var(--radius); }
+    .topbar { display:flex; align-items:center; gap:10px; justify-content: space-between; padding: 10px 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Token2049 2025 <span class="badge">Event Consolidator</span></h1>
+      <div class="chips">
+        <span class="chip">Firebase Auth + Firestore</span>
+        <span class="chip">Sort • Search • Filter</span>
+      </div>
+    </header>
+
+    <!-- AUTH PANEL -->
+    <section id="authPanel" class="panel" style="max-width: 520px; margin-bottom:16px;">
+      <form id="authForm" autocomplete="off">
+        <div class="topbar">
+          <strong>Sign in</strong>
+          <span class="chip">Only registered users</span>
+        </div>
+        <label><span class="lbl">Email</span><input type="email" id="email" placeholder="you@example.com" required></label>
+        <label><span class="lbl">Password</span><input type="password" id="password" placeholder="••••••••" required></label>
+        <div class="actions">
+          <button type="submit">Login</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- APP PANEL (hidden until authenticated) -->
+    <section id="appPanel" style="display:none;">
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="topbar">
+          <div class="chips">
+            <span class="chip" id="whoami">Signed in</span>
+          </div>
+          <button id="logoutBtn" class="btn-secondary">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- FORM -->
+        <section class="panel">
+          <form id="eventForm" autocomplete="off">
+            <input type="hidden" id="editId" value="">
+            <label><span class="lbl">Event name</span><input type="text" id="name" placeholder="Token2049 Day 1 — Main Conference" required /></label>
+            <div class="row">
+              <label><span class="lbl">Date (Text)</span><input type="text" id="dateText" placeholder="2025-10-01 or 01 October 2025" required /></label>
+              <label><span class="lbl">Time (Text)</span><input type="text" id="timeText" placeholder="14:00 or 2:00 PM" required /></label>
+            </div>
+            <label><span class="lbl">Location</span><input type="text" id="location" placeholder="Marina Bay Sands" required /></label>
+            <div class="row">
+              <label><span class="lbl">Map (URL)</span><input type="url" id="mapUrl" placeholder="https://maps.google.com/..." /></label>
+              <label><span class="lbl">My Ticket (URL)</span><input type="url" id="ticketUrl" placeholder="https://myevents.com/ticket/..." /></label>
+            </div>
+            <label><span class="lbl">Event Details (URL)</span><input type="url" id="detailsUrl" placeholder="https://eventsite.com/agenda..." /></label>
+            <div class="actions">
+              <button type="submit" id="saveBtn">Save Event</button>
+              <button type="button" class="btn btn-secondary" id="resetForm">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LIST / TOOLS -->
+        <section class="panel">
+          <div class="toolbar">
+            <input type="search" id="search" placeholder="Search (name, location, date, time, links)..." />
+            <input type="date" id="dateFilter" />
+            <div class="count"><span id="count">0</span> event(s)</div>
+          </div>
+          <div class="list" id="list"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase (modular) -->
+  <script type="module">
+    // ---- Import SDKs
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc,
+      serverTimestamp, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD60NGrfspziTQcWH4diDYxBRzVFKXQOUA",
+    authDomain: "token2049-25.firebaseapp.com",
+    projectId: "token2049-25",
+    storageBucket: "token2049-25.firebasestorage.app",
+    messagingSenderId: "937769207627",
+    appId: "1:937769207627:web:56baa942406e2678a98ace"
+  };
+
+
+    // ---- Init
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ---- DOM helpers
+    const $ = (sel, el = document) => el.querySelector(sel);
+    const elAuthPanel = $("#authPanel");
+    const elAppPanel = $("#appPanel");
+    const whoami = $("#whoami");
+    const elList = $("#list");
+    const elCount = $("#count");
+    const elSearch = $("#search");
+    const elDateFilter = $("#dateFilter");
+    const form = $("#eventForm");
+
+    // In-memory cache of events for filtering
+    let EVENTS = [];      // array of {id, ...data}
+    let USER = null;
+
+    // ---- Utils
+    function isValidURL(str){ if (!str) return false; try { new URL(str); return true; } catch { return false; } }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function toIso(dateText, timeText){
+      const dt = new Date(`${dateText} ${timeText}`);
+      return isNaN(dt.getTime()) ? null : dt.toISOString();
+    }
+    function isoToDisplay(iso){
+      if (!iso) return ["–","–"];
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return ["–","–"];
+      return [
+        d.toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" }),
+        d.toLocaleTimeString(undefined, { hour:"2-digit", minute:"2-digit" })
+      ];
+    }
+    function normalizeDateOnly(iso){
+      if (!iso) return null;
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    // ---- Auth UI
+    $("#authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("#email").value.trim();
+      const password = $("#password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        alert(err.message || "Login failed");
+      }
+    });
+
+    $("#logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      USER = user || null;
+      if (USER) {
+        elAuthPanel.style.display = "none";
+        elAppPanel.style.display = "";
+        whoami.textContent = `Signed in as ${USER.email || USER.uid}`;
+        attachEventsListener();   // Start listening to events
+      } else {
+        elAppPanel.style.display = "none";
+        elAuthPanel.style.display = "";
+        whoami.textContent = "Signed out";
+        detachEventsListener();
+      }
+    });
+
+    // ---- Firestore live listener
+    let unsubscribe = null;
+    function attachEventsListener(){
+      if (unsubscribe) return; // already listening
+      // We fetch all events; edit/delete buttons will be restricted to owner
+      unsubscribe = onSnapshot(collection(db, "events2025"), (snap) => {
+        EVENTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      }, (err) => alert("Failed to load events: " + err.message));
+    }
+    function detachEventsListener(){
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      EVENTS = [];
+      render();
+    }
+
+    // ---- CRUD
+    async function addOrUpdateEvent(){
+      const editId = $("#editId").value;
+      const name = $("#name").value.trim();
+      const dateText = $("#dateText").value.trim();
+      const timeText = $("#timeText").value.trim();
+      const location = $("#location").value.trim();
+      const mapUrl = $("#mapUrl").value.trim();
+      const ticketUrl = $("#ticketUrl").value.trim();
+      const detailsUrl = $("#detailsUrl").value.trim();
+
+      if (!name || !dateText || !timeText || !location){
+        alert("Please complete: Event name, Date, Time, and Location.");
+        return;
+      }
+      const iso = toIso(dateText, timeText);
+
+      const payload = {
+        name, dateText, timeText, location,
+        mapUrl: isValidURL(mapUrl) ? mapUrl : "",
+        ticketUrl: isValidURL(ticketUrl) ? ticketUrl : "",
+        detailsUrl: isValidURL(detailsUrl) ? detailsUrl : "",
+        iso,
+        ownerUid: USER.uid,
+        updatedAt: serverTimestamp(),
+        ...(editId ? {} : { createdAt: serverTimestamp() })
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "events2025", editId), payload);
+        } else {
+          await addDoc(collection(db, "events2025"), payload);
+        }
+        form.reset();
+        $("#editId").value = "";
+        $("#saveBtn").textContent = "Save Event";
+        $("#name").focus();
+      } catch (err) {
+        alert("Save failed: " + err.message);
+      }
+    }
+
+    async function removeEvent(id){
+      try { await deleteDoc(doc(db, "events2025", id)); }
+      catch (err) { alert("Delete failed: " + err.message); }
+    }
+
+    function editEvent(id){
+      const ev = EVENTS.find(e => e.id === id);
+      if (!ev) return;
+      $("#editId").value = ev.id;
+      $("#name").value = ev.name || "";
+      $("#dateText").value = ev.dateText || "";
+      $("#timeText").value = ev.timeText || "";
+      $("#location").value = ev.location || "";
+      $("#mapUrl").value = ev.mapUrl || "";
+      $("#ticketUrl").value = ev.ticketUrl || "";
+      $("#detailsUrl").value = ev.detailsUrl || "";
+      $("#saveBtn").textContent = "Update Event";
+    }
+
+    // ---- Render
+    function render(){
+      // gate: unauthenticated sees nothing here
+      if (!USER) { elList.innerHTML = ""; elCount.textContent = "0"; return; }
+
+      let data = [...EVENTS];
+
+      // sort by iso (nulls last)
+      data.sort((a,b) => {
+        const ta = a.iso ? new Date(a.iso).getTime() : Infinity;
+        const tb = b.iso ? new Date(b.iso).getTime() : Infinity;
+        return ta - tb;
+      });
+
+      // search
+      const q = elSearch.value.trim().toLowerCase();
+      if (q){
+        data = data.filter(it => {
+          const blob = [
+            it.name, it.dateText, it.timeText, it.location,
+            it.mapUrl, it.ticketUrl, it.detailsUrl
+          ].join(" ").toLowerCase();
+          return blob.includes(q);
+        });
+      }
+
+      // date filter
+      const f = elDateFilter.value;
+      if (f){
+        data = data.filter(it => normalizeDateOnly(it.iso) === f);
+      }
+
+      elCount.textContent = String(data.length);
+
+      if (!data.length){
+        elList.innerHTML = `<div class="empty">No events yet. Add your first one on the left!</div>`;
+        return;
+      }
+
+      elList.innerHTML = data.map(it => {
+        const [dDisp, tDisp] = isoToDisplay(it.iso);
+        const dateLine = it.iso ? `${dDisp} • ${tDisp}` : `${it.dateText} • ${it.timeText}`;
+        const canEdit = it.ownerUid === USER.uid;
+
+        return `
+          <article class="card" data-id="${it.id}">
+            <div class="title">
+              <h3>${escapeHtml(it.name || "")}</h3>
+              <div class="card-actions">
+                ${canEdit ? `<button class="btn" data-edit="${it.id}">Edit</button>` : ""}
+                ${canEdit ? `<button class="btn-danger" data-del="${it.id}">Delete</button>` : ""}
+              </div>
+            </div>
+            <div class="meta">
+              <span>📅 ${escapeHtml(dateLine)}</span>
+              <span>📍 ${escapeHtml(it.location || "")}</span>
+            </div>
+            <div class="links">
+              ${it.mapUrl ? `<a href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">Maps</a>` : ""}
+              ${it.ticketUrl ? `<a href="${it.ticketUrl}" target="_blank" rel="noopener noreferrer">My Ticket</a>` : ""}
+              ${it.detailsUrl ? `<a href="${it.detailsUrl}" target="_blank" rel="noopener noreferrer">Event</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Wire actions
+      elList.querySelectorAll("button[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del");
+          if (confirm("Delete this event?")) removeEvent(id);
+        });
+      });
+      elList.querySelectorAll("button[data-edit]").forEach(btn => {
+        btn.addEventListener("click", () => editEvent(btn.getAttribute("data-edit")));
+      });
+    }
+
+    // ---- Form & filters
+    form.addEventListener("submit", (e) => { e.preventDefault(); addOrUpdateEvent(); });
+    $("#resetForm").addEventListener("click", () => { form.reset(); $("#editId").value=""; $("#saveBtn").textContent="Save Event"; });
+    elSearch.addEventListener("input", render);
+    elDateFilter.addEventListener("change", render);
+
+  </script>
+</body>
+</html>
